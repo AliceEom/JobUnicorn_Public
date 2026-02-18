@@ -1,0 +1,39 @@
+{
+  "name": "jobpilot",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "postinstall": "prisma generate",
+    "lint": "eslint",
+    "verify:capabilities": "node ./scripts/verify-capabilities.js",
+    "verify:gmail-labels": "node ./scripts/verify-gmail-labels.js",
+    "verify:gmail-sync": "node ./scripts/verify-gmail-sync.js",
+    "verify:gcal-create": "node ./scripts/verify-gcal-create.js",
+    "verify:notion-databases": "node ./scripts/verify-notion-databases.js",
+    "verify:notion-pushTop": "node ./scripts/verify-notion-pushTop.js",
+    "test:llm-utils": "node ./scripts/test-llm-utils.mjs",
+    "test:llm-integration": "node ./scripts/test-llm-integration.mjs",
+    "benchmark:hw2": "node ./scripts/benchmark-hw2.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.19.1",
+    "next": "16.1.6",
+    "openai": "^6.22.0",
+    "prisma": "^5.19.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^17.2.4",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^5"
+  }
+}

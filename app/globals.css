@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Brand colors */
+  --ju-purple: #8b5cf6;
+  --ju-purple-50: #f5f3ff;
+  --ju-purple-100: #ede9fe;
+  --ju-purple-200: #ddd6fe;
+  --ju-purple-300: #c4b5fd;
+  --ju-purple-400: #8b5cf6;
+  --ju-purple-500: #8b5cf6;
+  --ju-purple-600: #7c3aed;
+  --ju-purple-700: #6d28d9;
+  --ju-purple-800: #5b21b6;
+  --ju-purple-900: #4c1d95;
+
+  --ju-pink: #ec4899;
+  --ju-pink-50: #fdf2f8;
+  --ju-pink-100: #fce7f3;
+  --ju-pink-200: #fbcfe8;
+  --ju-pink-300: #f9a8d4;
+  --ju-pink-400: #f472b6;
+  --ju-pink-500: #ec4899;
+  --ju-pink-600: #db2777;
+
+  --ju-blue: #60a5fa;
+  --ju-blue-50: #eff6ff;
+  --ju-blue-100: #dbeafe;
+  --ju-blue-400: #60a5fa;
+  --ju-blue-500: #3b82f6;
+
+  --ju-green: #34d399;
+  --ju-green-50: #ecfdf5;
+  --ju-green-100: #d1fae5;
+  --ju-green-500: #10b981;
+  --ju-green-700: #047857;
+
+  --ju-amber: #fbbf24;
+  --ju-amber-50: #fffbeb;
+  --ju-amber-100: #fef3c7;
+  --ju-amber-500: #f59e0b;
+  --ju-amber-700: #b45309;
+
+  --ju-red: #f87171;
+  --ju-red-50: #fef2f2;
+  --ju-red-100: #fee2e2;
+  --ju-red-500: #ef4444;
+  --ju-red-700: #b91c1c;
+
+  /* Neutral scale (inverted for dark theme) */
+  --ju-gray-50: #ffffff;
+  --ju-gray-100: #f8fafc;
+  --ju-gray-200: #e2e8f0;
+  --ju-gray-300: #cbd5e1;
+  --ju-gray-400: #94a3b8;
+  --ju-gray-500: #64748b;
+  --ju-gray-600: #475569;
+  --ju-gray-700: #334155;
+  --ju-gray-800: #1e293b;
+  --ju-gray-900: #0f172a;
+
+  /* Semantic colors */
+  --ju-bg: #f5f3ff;
+  --ju-card: #ffffff;
+  --ju-text: #1f2937;
+  --ju-muted: #475569;
+  --ju-border: #ddd6fe;
+  --ju-success: #10b981;
+  --ju-warning: #f59e0b;
+  --ju-error: #ef4444;
+
+  /* Typography */
+  --ju-font-heading: 'Sora', system-ui, -apple-system, sans-serif;
+  --ju-font-body: 'Poppins', system-ui, -apple-system, sans-serif;
+
+  /* Spacing (4px base) */
+  --ju-space-1: 4px;
+  --ju-space-2: 8px;
+  --ju-space-3: 12px;
+  --ju-space-4: 16px;
+  --ju-space-5: 20px;
+  --ju-space-6: 24px;
+  --ju-space-8: 32px;
+  --ju-space-10: 40px;
+  --ju-space-12: 48px;
+  --ju-space-16: 64px;
+  --ju-space-20: 80px;
+  --ju-space-24: 96px;
+
+  /* Border radius */
+  --ju-radius-sm: 6px;
+  --ju-radius-md: 10px;
+  --ju-radius-lg: 16px;
+  --ju-radius-xl: 24px;
+  --ju-radius-2xl: 32px;
+  --ju-radius-full: 999px;
+
+  /* Shadows - purple glow on dark */
+  --ju-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --ju-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1);
+  --ju-shadow-lg: 0 16px 48px rgba(15, 23, 42, 0.12);
+  --ju-shadow-xl: 0 24px 64px rgba(15, 23, 42, 0.16);
+  --ju-shadow-glow: 0 0 30px rgba(139, 92, 246, 0.18);
+
+  /* Transitions */
+  --ju-transition-fast: 0.15s ease;
+  --ju-transition-normal: 0.25s ease;
+  --ju-transition-slow: 0.4s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--ju-font-body);
+  color: var(--ju-text);
+  background: radial-gradient(circle at top, #ffffff 0%, var(--ju-bg) 55%);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--ju-font-heading);
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: var(--ju-purple-600);
+  color: #fff;
+}

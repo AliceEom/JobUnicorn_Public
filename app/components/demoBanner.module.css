@@ -1,0 +1,53 @@
+.banner {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, rgba(31, 26, 11, 0.95), rgba(45, 37, 16, 0.95));
+  border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+  font-size: 14px;
+  color: #fbbf24;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.bannerIcon {
+  font-size: 16px;
+}
+
+.bannerText {
+  font-weight: 500;
+  color: rgba(251, 191, 36, 0.9);
+  text-align: center;
+  line-height: 1.45;
+}
+
+.bannerExit {
+  padding: 4px 14px;
+  border-radius: var(--ju-radius-full);
+  font-size: 13px;
+  font-weight: 700;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  cursor: pointer;
+  transition: all var(--ju-transition-fast);
+}
+
+.bannerExit:hover {
+  background: rgba(251, 191, 36, 0.18);
+  border-color: rgba(251, 191, 36, 0.5);
+}
+
+@media (max-width: 640px) {
+  .banner {
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    font-size: 13px;
+    gap: 6px;
+  }
+}

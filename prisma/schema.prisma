@@ -1,0 +1,94 @@
+// Prisma schema for JobPilot (minimal base)
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int              @id @default(autoincrement())
+  email     String?          @unique
+  createdAt DateTime         @default(now())
+  accounts  OAuthAccount[]
+  documents Document[]
+  inbox     InboxItem[]
+  jobs      JobPosting[]
+  providerStates ProviderState[]
+}
+
+model OAuthAccount {
+  id           Int      @id @default(autoincrement())
+  provider     String   // gmail | notion | gcal
+  accessToken  String
+  refreshToken String?
+  scope        String?
+  expiresAt    DateTime?
+  user         User     @relation(fields: [userId], references: [id])
+  userId       Int
+  createdAt    DateTime @default(now())
+}
+
+model Document {
+  id        Int      @id @default(autoincrement())
+  docType   String   // resume_en | cover_letter | resume_kr | self_intro_kr
+  language  String   // en | ko | mixed
+  rawText   String
+  fileName  String?
+  parsed    String?  // JSON 문자열로 저장
+  user      User?    @relation(fields: [userId], references: [id])
+  userId    Int?
+  createdAt DateTime @default(now())
+}
+
+model InboxItem {
+  id          Int      @id @default(autoincrement())
+  source      String   // gmail | upload
+  label       String?
+  messageId   String?  @unique
+  threadId    String?
+  rawMeta     String?  // JSON 문자열
+  extracted   String?
+  snippet     String?
+  internalDate DateTime?
+  syncedAt    DateTime @default(now())
+  user        User?    @relation(fields: [userId], references: [id])
+  userId      Int?
+  jobPosting  JobPosting?
+}
+
+model JobPosting {
+  id           Int        @id @default(autoincrement())
+  externalId   String?
+  sourceLabel  String?
+  channel      String     // gmail | upload
+  title        String?
+  company      String?
+  description  String?
+  urls         String?    // JSON 문자열
+  needsJdText  Boolean    @default(false)
+  deadline     DateTime?
+  createdAt    DateTime   @default(now())
+  user         User?      @relation(fields: [userId], references: [id])
+  userId       Int?
+  inboxItem    InboxItem? @relation(fields: [inboxItemId], references: [id])
+  inboxItemId  Int?       @unique
+}
+
+model ProviderState {
+  id          Int       @id @default(autoincrement())
+  provider    String    // gmail | notion | gcal
+  state       String    // connected | failed | demo | disconnected
+  lastError   String?   // JSON string
+  lastSyncAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user        User?     @relation(fields: [userId], references: [id])
+  userId      Int?
+
+  @@unique([provider, userId])
+}

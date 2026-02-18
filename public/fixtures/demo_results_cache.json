@@ -1,0 +1,28 @@
+{
+  "jobId": "demo-123",
+  "match_score": 82,
+  "fit_level": "High Fit",
+  "matches": [
+    {
+      "jd_requirement": "Node.js experience",
+      "resume_evidence": "3 years Node.js backend experience",
+      "resume_line_approx": 2,
+      "confidence": "high"
+    }
+  ],
+  "gaps": [],
+  "optimized_bullets": [
+    {
+      "original": "Built REST APIs and deployed on AWS",
+      "optimized": "Designed and operated RESTful APIs on AWS for production services",
+      "fabrication_check": {
+        "status": "PASS",
+        "verified_facts": [
+          { "fact": "REST APIs", "foundInResumeLine": 3 },
+          { "fact": "AWS", "foundInResumeLine": 3 }
+        ],
+        "new_claims": []
+      }
+    }
+  ]
+}

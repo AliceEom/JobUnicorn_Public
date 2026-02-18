@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="400">
+      <stop offset="0%" stop-color="#f0e6ff"/>
+      <stop offset="100%" stop-color="#ffe0f0"/>
+    </linearGradient>
+    <linearGradient id="body" x1="120" y1="100" x2="280" y2="300">
+      <stop offset="0%" stop-color="#f8f0ff"/>
+      <stop offset="100%" stop-color="#f0e0ff"/>
+    </linearGradient>
+    <linearGradient id="horn" x1="200" y1="40" x2="200" y2="120">
+      <stop offset="0%" stop-color="#ffd700"/>
+      <stop offset="50%" stop-color="#ffaa00"/>
+      <stop offset="100%" stop-color="#ff8800"/>
+    </linearGradient>
+    <linearGradient id="mane" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="33%" stop-color="#f472b6"/>
+      <stop offset="66%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="200" cy="200" r="180" fill="url(#bg)" opacity="0.5"/>
+  <!-- Sparkles -->
+  <g opacity="0.8" filter="url(#glow)">
+    <circle cx="80" cy="80" r="4" fill="#fbbf24"/>
+    <circle cx="320" cy="100" r="3" fill="#f472b6"/>
+    <circle cx="60" cy="260" r="3.5" fill="#a78bfa"/>
+    <circle cx="340" cy="280" r="4" fill="#60a5fa"/>
+    <circle cx="160" cy="50" r="2.5" fill="#fbbf24"/>
+    <circle cx="300" cy="340" r="3" fill="#f472b6"/>
+    <path d="M100 120l4-12 4 12-12-4 12 4z" fill="#fbbf24"/>
+    <path d="M310 180l3-9 3 9-9-3 9 3z" fill="#f472b6"/>
+    <path d="M90 320l3-9 3 9-9-3 9 3z" fill="#a78bfa"/>
+  </g>
+  <!-- Body -->
+  <ellipse cx="200" cy="230" rx="90" ry="70" fill="url(#body)" stroke="#e2d0f8" stroke-width="2"/>
+  <!-- Legs -->
+  <rect x="140" y="280" width="22" height="60" rx="11" fill="#f0e0ff" stroke="#e2d0f8" stroke-width="1.5"/>
+  <rect x="175" y="285" width="22" height="55" rx="11" fill="#f0e0ff" stroke="#e2d0f8" stroke-width="1.5"/>
+  <rect x="215" y="285" width="22" height="55" rx="11" fill="#f0e0ff" stroke="#e2d0f8" stroke-width="1.5"/>
+  <rect x="248" y="280" width="22" height="60" rx="11" fill="#f0e0ff" stroke="#e2d0f8" stroke-width="1.5"/>
+  <!-- Hooves -->
+  <ellipse cx="151" cy="340" rx="13" ry="6" fill="#c084fc"/>
+  <ellipse cx="186" cy="340" rx="13" ry="6" fill="#f472b6"/>
+  <ellipse cx="226" cy="340" rx="13" ry="6" fill="#60a5fa"/>
+  <ellipse cx="259" cy="340" rx="13" ry="6" fill="#c084fc"/>
+  <!-- Head -->
+  <ellipse cx="200" cy="150" rx="55" ry="50" fill="url(#body)" stroke="#e2d0f8" stroke-width="2"/>
+  <!-- Horn -->
+  <polygon points="200,55 188,120 212,120" fill="url(#horn)" stroke="#ffaa00" stroke-width="1"/>
+  <line x1="192" y1="100" x2="208" y2="100" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+  <line x1="194" y1="85" x2="206" y2="85" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+  <line x1="196" y1="70" x2="204" y2="70" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+  <!-- Ears -->
+  <ellipse cx="170" cy="110" rx="12" ry="20" fill="#f0e0ff" stroke="#e2d0f8" stroke-width="1.5" transform="rotate(-15 170 110)"/>
+  <ellipse cx="230" cy="110" rx="12" ry="20" fill="#f0e0ff" stroke="#e2d0f8" stroke-width="1.5" transform="rotate(15 230 110)"/>
+  <ellipse cx="170" cy="110" rx="6" ry="12" fill="#f8c0e0" transform="rotate(-15 170 110)"/>
+  <ellipse cx="230" cy="110" rx="6" ry="12" fill="#f8c0e0" transform="rotate(15 230 110)"/>
+  <!-- Eyes -->
+  <ellipse cx="180" cy="148" rx="10" ry="12" fill="#231942"/>
+  <ellipse cx="220" cy="148" rx="10" ry="12" fill="#231942"/>
+  <ellipse cx="183" cy="145" rx="4" ry="5" fill="#fff"/>
+  <ellipse cx="223" cy="145" rx="4" ry="5" fill="#fff"/>
+  <!-- Blush -->
+  <ellipse cx="165" cy="165" rx="12" ry="7" fill="#fca5c0" opacity="0.4"/>
+  <ellipse cx="235" cy="165" rx="12" ry="7" fill="#fca5c0" opacity="0.4"/>
+  <!-- Smile -->
+  <path d="M188 170 Q200 182 212 170" stroke="#231942" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- Mane -->
+  <path d="M155 105 Q130 140 140 180 Q135 200 145 210" stroke="url(#mane)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M160 110 Q128 150 135 195" stroke="#f472b6" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.5"/>
+  <!-- Tail -->
+  <path d="M290 220 Q330 200 340 240 Q350 280 320 300 Q300 310 310 280 Q320 250 300 240" stroke="url(#mane)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M292 225 Q325 210 335 250 Q342 280 315 295" stroke="#60a5fa" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.5"/>
+  <!-- Wing hint -->
+  <path d="M240 190 Q280 160 270 200 Q285 175 275 210" stroke="#e2d0f8" stroke-width="2" fill="#f8f0ff" opacity="0.6"/>
+</svg>

@@ -1,0 +1,69 @@
+[
+  {
+    "id": "case_1_normal_apm",
+    "category": "normal",
+    "description": "Clear APM posting with matching role, location, and timeline fields.",
+    "expectedFit": "MUST_APPLY",
+    "filters": {
+      "job_titles": ["Associate Product Manager", "APM"],
+      "locations": ["Seattle, WA"],
+      "experience_level": ["Entry Level (0-3 years)"],
+      "exclude_keywords": ["Senior", "Director"]
+    },
+    "job": {
+      "subject": "Associate Product Manager - Microsoft",
+      "body": "Company: Microsoft\nRole: Associate Product Manager\nLocation: Seattle, WA\nExperience: 0-2 years\nEducation: Bachelor\nSkills: SQL, Python\nDeadline: 2026-03-01\nPosted: 2026-02-12\nJD URL: https://careers.microsoft.com/jobs/12345",
+      "urls": ["https://careers.microsoft.com/jobs/12345"]
+    }
+  },
+  {
+    "id": "case_2_ambiguous_missing_timeline",
+    "category": "ambiguous",
+    "description": "Role and company match, but deadline and posted date are missing.",
+    "expectedFit": "MAYBE",
+    "filters": {
+      "job_titles": ["Product Manager", "Associate Product Manager"],
+      "locations": ["Remote (anywhere)", "Seattle, WA"],
+      "experience_level": ["Entry Level (0-3 years)"],
+      "exclude_keywords": ["Senior"]
+    },
+    "job": {
+      "subject": "Product Associate - Stripe",
+      "body": "Company: Stripe\nRole: Product Associate\nLocation: Remote\nExperience: 2 years\nSkills: Analytics, Roadmap\nJD URL: https://stripe.com/jobs/product-associate",
+      "urls": ["https://stripe.com/jobs/product-associate"]
+    }
+  },
+  {
+    "id": "case_3_edge_non_job_newsletter",
+    "category": "edge",
+    "description": "A newsletter-like email with no credible job signals.",
+    "expectedFit": "SKIP",
+    "filters": {
+      "job_titles": ["Product Manager", "APM"],
+      "locations": ["Seattle, WA"],
+      "exclude_keywords": ["Senior"]
+    },
+    "job": {
+      "subject": "Your weekly market pay report is here",
+      "body": "Hi there,\nHere is your weekly newsletter and account security update.\nManage email settings and unsubscribe anytime.",
+      "urls": []
+    }
+  },
+  {
+    "id": "case_4_failure_path_old_posting",
+    "category": "failure_path",
+    "description": "Looks like a real posting but violates strict recency filter.",
+    "expectedFit": "SKIP",
+    "filters": {
+      "job_titles": ["Product Manager", "APM"],
+      "locations": ["Seattle, WA", "Remote (anywhere)"],
+      "posted_within": "7d",
+      "exclude_keywords": ["Director", "Principal"]
+    },
+    "job": {
+      "subject": "APM opening - LegacyCo",
+      "body": "Company: LegacyCo\nRole: Associate Product Manager\nLocation: Seattle, WA\nExperience: 1 year\nEducation: Bachelor\nSkills: SQL, Experimentation\nDeadline: 2026-02-20\nPosted: 2025-12-15\nJD URL: https://legacy.example.com/jobs/apm",
+      "urls": ["https://legacy.example.com/jobs/apm"]
+    }
+  }
+]

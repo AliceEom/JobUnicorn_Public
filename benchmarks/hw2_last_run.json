@@ -1,0 +1,49 @@
+{
+  "summary": {
+    "runStartedAt": "2026-02-18T04:42:03.862Z",
+    "runFinishedAt": "2026-02-18T04:42:03.862Z",
+    "totalCases": 4,
+    "rulesCorrect": 3,
+    "hybridCorrect": 3,
+    "rulesAccuracy": "75.0%",
+    "hybridAccuracy": "75.0%",
+    "llmEnabled": false,
+    "baseUrl": "(default)",
+    "model": "gpt-4o-mini"
+  },
+  "rows": [
+    {
+      "id": "case_1_normal_apm",
+      "expected": "MUST_APPLY",
+      "rulesFit": "MUST_APPLY",
+      "hybridFit": "MUST_APPLY",
+      "hybridApplied": false,
+      "note": "lat=0ms, fallback:llm_disabled, ENABLE_LLM_SCORING=false, OPENAI_API_KEY missing"
+    },
+    {
+      "id": "case_2_ambiguous_missing_timeline",
+      "expected": "MAYBE",
+      "rulesFit": "SKIP",
+      "hybridFit": "SKIP",
+      "hybridApplied": false,
+      "note": "lat=0ms, fallback:llm_disabled, ENABLE_LLM_SCORING=false, OPENAI_API_KEY missing"
+    },
+    {
+      "id": "case_3_edge_non_job_newsletter",
+      "expected": "SKIP",
+      "rulesFit": "SKIP",
+      "hybridFit": "SKIP",
+      "hybridApplied": false,
+      "note": "lat=0ms, fallback:llm_disabled, ENABLE_LLM_SCORING=false, OPENAI_API_KEY missing"
+    },
+    {
+      "id": "case_4_failure_path_old_posting",
+      "expected": "SKIP",
+      "rulesFit": "SKIP",
+      "hybridFit": "SKIP",
+      "hybridApplied": false,
+      "note": "lat=0ms, fallback:llm_disabled, ENABLE_LLM_SCORING=false, OPENAI_API_KEY missing"
+    }
+  ],
+  "markdownTable": "| Case | Expected | Rules | Hybrid | Hybrid Applied | Notes |\n| --- | --- | --- | --- | --- | --- |\n| case_1_normal_apm | MUST_APPLY | MUST_APPLY | MUST_APPLY | No | lat=0ms, fallback:llm_disabled, ENABLE_LLM_SCORING=false, OPENAI_API_KEY missing |\n| case_2_ambiguous_missing_timeline | MAYBE | SKIP | SKIP | No | lat=0ms, fallback:llm_disabled, ENABLE_LLM_SCORING=false, OPENAI_API_KEY missing |\n| case_3_edge_non_job_newsletter | SKIP | SKIP | SKIP | No | lat=0ms, fallback:llm_disabled, ENABLE_LLM_SCORING=false, OPENAI_API_KEY missing |\n| case_4_failure_path_old_posting | SKIP | SKIP | SKIP | No | lat=0ms, fallback:llm_disabled, ENABLE_LLM_SCORING=false, OPENAI_API_KEY missing |"
+}

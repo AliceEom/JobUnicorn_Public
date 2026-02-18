@@ -1,0 +1,4 @@
+Alice Eom
+- 3 years Node.js backend experience
+- Built REST APIs and deployed on AWS
+- Worked with PostgreSQL and Redis

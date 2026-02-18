@@ -1,0 +1,11 @@
+[
+  {
+    "externalId": "demo-123",
+    "source": "upload",
+    "title": "Backend Engineer",
+    "company": "DemoCorp",
+    "description": "Looking for backend engineer with Node.js and AWS experience.",
+    "deadline": "2025-03-01T00:00:00.000Z",
+    "sourceLabel": "demo"
+  }
+]
